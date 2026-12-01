@@ -1,0 +1,10 @@
+// Full computer: ROM32K + CPU + Memory.
+CHIP Computer {
+    IN reset;
+
+    PARTS:
+    CPU(inM=memOut, instruction=instruction, reset=reset,
+        outM=cpuOut, writeM=writeM, addressM=addressM, pc=pc);
+    ROM32K(address=pc, out=instruction);
+    Memory(in=cpuOut, load=writeM, address=addressM, out=memOut);
+}
